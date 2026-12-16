@@ -244,6 +244,7 @@ require([
     bookmarksbutton: null,
     printbutton: null,
     panelExpanded: false,
+    chartType: null
   };
 
   app.elevationProfileButton = document.getElementById(
@@ -2483,7 +2484,7 @@ require([
 
   function startQuery(queryPolygon) {
     return queryLayerViewStats(queryPolygon).then(function (newData) {
-      updateCharts(newData, "canvasCount");
+      updateCharts(newData, "canvasCount", "canvasType");
     });
   }
 
