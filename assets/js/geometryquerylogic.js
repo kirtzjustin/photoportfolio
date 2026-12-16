@@ -34,7 +34,8 @@ function queryLayerViewStats(buffer) {
         y2023 = 0,
         y2024 = 0,
         y2025 = 0,
-        y2026 = 0;
+        y2026 = 0,
+        y2027 = 0;
     let park = 0;
     let airport = 0;
     let unknown = 0;
@@ -125,6 +126,9 @@ function queryLayerViewStats(buffer) {
                                 break;
                             case "2026":
                                 y2026++;
+                                break;
+                            case "2027":
+                                y2027++;
                                 break;
                         }
                     } else {
@@ -437,7 +441,7 @@ function queryLayerViewStats(buffer) {
                 }
 
                 totalSelectedFeatures = response.features.length;
-                let updatedDataCount = [y2018, y2019, y2020, y2021, y2022, y2023, y2024, y2025, y2026];
+                let updatedDataCount = [y2018, y2019, y2020, y2021, y2022, y2023, y2024, y2025, y2026, y2027];
                 let updatedDataType = [airport, amusementPark, aquarium, bar, brewery, bridge, busStop, church, coffeeShop, commerical, culturalSpot, garden, gym, healthcare, museum, park, parking, playground, publicBathroom, publicBeach, restaurant, stadium, universityCollegeSchool, unknown, other];
                 return {
                     updatedDataCount: updatedDataCount,
@@ -474,7 +478,7 @@ function updateCharts(response, canvasel1, canvasel2) {
         app.chartCount = new Chart(canvasel_count.getContext("2d"), {
             type: "line",
             data: {
-                labels: ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
+                labels: ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026", "2027"],
                 datasets: [
                     {
                         label: "My Travel Locations",
